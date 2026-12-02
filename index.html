@@ -70,6 +70,34 @@ svg{flex:none}
 .lists .nav-item{font-size:14px}
 .lists .dotc{width:8px;height:8px;border-radius:2px;background:var(--faint)}
 .side-foot{border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px}
+/* credits meter */
+.credits{margin:0 12px 12px;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.credits:hover{border-color:var(--accent)}
+.cr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cr-label{font-size:12.5px;color:var(--faint);font-weight:500}
+.cr-left{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr-bar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden;display:block}
+.cr-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .3s}
+.cr-sub{font-size:12px;color:var(--faint);line-height:1.35}
+[data-cr-state="low"] .cr-bar i{background:#D98A0B}
+[data-cr-state="out"] .cr-bar i,[data-cr-state="out"] .cr-left{background:var(--rec);color:var(--rec)}
+[data-cr-state="out"] .cr-bar i{background:var(--rec)}
+[data-cr-state="low"] .cr-left{color:#B45309}
+.cr-pill{display:none;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px 4px 5px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr-ring{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--sunk) 0);position:relative}
+.cr-ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.cr-pill[data-cr-state="low"] .cr-ring{background:conic-gradient(#D98A0B calc(var(--p,0)*1%),var(--sunk) 0)}
+.cr-pill[data-cr-state="out"] .cr-ring{background:conic-gradient(var(--rec) calc(var(--p,0)*1%),var(--sunk) 0)}
+.cr-pop{min-width:280px;max-width:320px;padding:14px}
+.cr-pop h3{margin:0 0 2px;font-size:15px}
+.cr-pop .big{font-size:26px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:6px}
+.cr-pop .cr-bar{margin:8px 0 12px;height:8px}
+.cr-pop dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 12px;font-size:13.5px}
+.cr-pop dt{color:var(--muted)}
+.cr-pop dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.cr-pop .acts{display:flex;gap:8px}
+.cr-pop .acts .btn{padding:7px 12px;font-size:13.5px;flex:1}
+.cr-pop .hint{font-size:12.5px;color:var(--muted);background:var(--sunk);border-radius:8px;padding:8px 10px;margin:0 0 12px}
 .install-cta{margin:0 0 6px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .main{overflow:auto;min-width:0;position:relative;overscroll-behavior:contain}
 .topbar{display:none}
@@ -279,7 +307,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   .main{padding-bottom:var(--tabbar-h)}
   body.live .main{padding-bottom:0}
   .topbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:8}
-  .topbar b{font-size:17px;flex:1;display:flex;align-items:center;gap:8px}
+  .topbar b{font-size:17px;flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+  .topbar b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cr-pill{display:inline-flex}
   .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px env(safe-area-inset-bottom)}
   body.live .tabbar{display:none}
   .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;font-size:11.5px;color:var(--faint);font-weight:500}
@@ -316,6 +346,11 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"><path d="M8 13v6M12 10v12M16 14v4"/><path d="M20 12h5M20 16h5M20 20h3"/></g></svg>
       TateScribe
     </div>
+    <button class="credits" id="creditsSide" data-credits aria-haspopup="dialog" title="ElevenLabs credits">
+      <span class="cr-top"><span class="cr-label">Credits</span><span class="cr-left" data-cr-left>—</span></span>
+      <span class="cr-bar"><i data-cr-bar></i></span>
+      <span class="cr-sub" data-cr-sub>Checking…</span>
+    </button>
     <nav class="nav">
       <button class="nav-item" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>All transcripts<span class="count" id="cntAll"></span></button>
       <button class="nav-item" data-go="new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New transcription</button>
@@ -333,6 +368,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     <!-- mobile top bar -->
     <div class="topbar">
       <b><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"><path d="M8 13v6M12 10v12M16 14v4"/><path d="M20 12h5M20 16h5M20 20h3"/></g></svg><span id="topTitle">TateScribe</span></b>
+      <button class="cr-pill" id="creditsTop" data-credits aria-haspopup="dialog" title="ElevenLabs credits"><span class="cr-ring" data-cr-ring></span><span data-cr-short>—</span></button>
       <button class="icon-btn" data-install hidden aria-label="Install app" title="Install app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></button>
       <button class="icon-btn" id="btnThemeM" aria-label="Light or dark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
@@ -1023,6 +1059,7 @@ async function runJobs() {
     if (it.prep && !["optimized", "original"].includes(it.prepState)) { job.state = "prep"; renderJobs(); await it.prep; }
     if (job.state === "canceled") { S.jobs = S.jobs.filter(j => j !== job); renderJobs(); continue; }
     job.state = "upload"; job.p = 0; renderJobs();
+    refreshCredits(true); // fresh "before" number, so the cost of this file can be measured
     const onProg = (phase, p) => { if (job.state === "canceled") return; job.state = phase; if (p != null) job.p = p; renderJobs(); };
     const onXhr = x => { job.xhr = x; };
     try {
@@ -1045,6 +1082,7 @@ async function runJobs() {
       if (it.preview) URL.revokeObjectURL(it.preview);
       await dbPut("docs", doc);
       job.state = "done"; job.docId = doc.id; job.xhr = null;
+      noteUsage("file", doc.duration);
       await refreshDocs();
       const solo = S.view === "new" && !S.staged.length && !S.jobs.some(j => ["queued", "prep", "upload", "processing"].includes(j.state));
       if (solo) { S.jobs = S.jobs.filter(j => j !== job); go("doc", doc.id); }
@@ -1300,6 +1338,7 @@ class LiveSession {
     S.live = null;
     document.body.classList.remove("live");
     $("#btnStop").disabled = false;
+    noteUsage("live", dur);
     window.removeEventListener("beforeunload", warnUnload);
     await refreshDocs();
     go("doc", doc.id, true);
@@ -1314,6 +1353,7 @@ async function startLive() {
   const d = new Date();
   const doc = newDoc({ title: "Recording " + MON[d.getMonth()] + " " + d.getDate() + ", " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"), source: "live", diarized: false, list: currentListId() });
   S.cur = doc; S.live = new LiveSession(doc);
+  refreshCredits(true);
   document.body.classList.add("live");
   go("live");
   window.addEventListener("beforeunload", warnUnload);
@@ -1756,7 +1796,7 @@ function placeMenu(menu, anchor) {
   openMenuEl = menu;
   setTimeout(() => menu.querySelector("button,input")?.focus({ preventScroll: true }), 0);
 }
-document.addEventListener("click", e => { if (openMenuEl && !openMenuEl.contains(e.target) && !e.target.closest("[data-spk],#btnExport,[data-rowmenu],#btnListMenu")) closeMenu(); });
+document.addEventListener("click", e => { if (openMenuEl && !openMenuEl.contains(e.target) && !e.target.closest("[data-spk],#btnExport,[data-rowmenu],#btnListMenu,[data-credits]")) closeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 window.addEventListener("resize", closeMenu);
 $("#main").addEventListener("scroll", closeMenu, { passive: true });
@@ -2024,6 +2064,7 @@ $("#btnRedo").addEventListener("click", async () => {
     if (S.cur && S.cur.id === d.id) { showDoc(d, false); $("#player").hidden = false; }
     await refreshDocs();
     toast("Done — speakers separated");
+    noteUsage("file", d.duration);
   } catch (e) { toast(e.message, null, 7000); label.textContent = old; }
   btn.disabled = false;
 });
@@ -2121,8 +2162,127 @@ $("#formSettings").addEventListener("submit", () => {
   document.body.classList.toggle("no-cs", !st.cs);
   $("#keyNote").hidden = !!st.key;
   if (S.cur && S.view === "doc") renderSegs();
+  CR.data = null; refreshCredits(true);
   toast("Settings saved");
 });
+
+/* ---------- ElevenLabs credits ---------- */
+/* GET /v1/user/subscription → character_count (used) / character_limit (this period).
+   A key restricted to Speech to Text can't read it: the key also needs "User → Read". */
+const CR = { state: "idle", data: null, err: "", at: 0, busy: null };
+const fmtNum = n => Math.round(n).toLocaleString("en-US");
+const fmtShort = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(Math.round(n));
+const fmtDay = unix => { const d = new Date(unix * 1000); return MON[d.getMonth()] + " " + d.getDate(); };
+function refreshCredits(force) {
+  if (!S.settings.key) { CR.state = "nokey"; CR.data = null; renderCredits(); return Promise.resolve(); }
+  if (CR.busy) return CR.busy;
+  if (!force && CR.data && Date.now() - CR.at < 20000) return Promise.resolve();
+  if (!CR.data) { CR.state = "loading"; renderCredits(); }
+  CR.busy = fetch(API + "/v1/user/subscription", { headers: { "xi-api-key": S.settings.key } })
+    .then(async r => {
+      if (r.status === 401 || r.status === 403) {
+        const body = await r.text();
+        CR.state = /missing_permissions|permission/i.test(body) || r.status === 403 ? "noperm" : "badkey";
+        return;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      CR.data = await r.json(); CR.at = Date.now(); CR.state = "ok";
+    })
+    .catch(e => { if (!CR.data) { CR.state = "error"; CR.err = navigator.onLine === false ? "You're offline" : e.message; } })
+    .finally(() => { CR.busy = null; renderCredits(); if (openMenuEl && openMenuEl.classList.contains("cr-pop")) fillCreditPop(openMenuEl); });
+  return CR.busy;
+}
+function creditNums() {
+  const d = CR.data; if (!d) return null;
+  const used = +d.character_count || 0, limit = +d.character_limit || 0;
+  const left = Math.max(0, limit - used);
+  const pctLeft = limit ? Math.max(0, Math.min(100, left / limit * 100)) : 0;
+  return { used, limit, left, pctLeft, level: left <= 0 ? "out" : pctLeft < 15 ? "low" : "ok" };
+}
+/* Hours of audio left, learned from how many credits your own transcriptions actually used. */
+function hoursLeft(kind) {
+  const n = creditNums(), rate = (S.settings.creditRate || {})[kind];
+  if (!n || !rate) return null;
+  return n.left / rate / 60;
+}
+function fmtHours(h) { if (h == null) return ""; if (h < 1) return Math.max(1, Math.round(h * 60)) + " min"; return (h < 10 ? h.toFixed(1) : Math.round(h)) + " hr"; }
+function renderCredits() {
+  const n = creditNums();
+  let left = "—", sub = "", short = "—", pct = 0, level = "";
+  if (CR.state === "nokey") { sub = "Add your API key to see credits"; short = "Key"; }
+  else if (CR.state === "loading") { sub = "Checking…"; }
+  else if (CR.state === "noperm") { sub = "Key can't read credits — tap for the fix"; short = "?"; }
+  else if (CR.state === "badkey") { sub = "API key was rejected"; short = "!"; }
+  else if (CR.state === "error") { sub = "Couldn't load · tap to retry"; short = "—"; }
+  else if (n) {
+    left = fmtNum(n.left) + " left"; short = fmtShort(n.left); pct = n.pctLeft; level = n.level;
+    const h = hoursLeft("file");
+    sub = `${fmtNum(n.used)} of ${fmtNum(n.limit)} used` + (h != null ? ` · ≈ ${fmtHours(h)} of audio` : "") +
+      (CR.data.next_character_count_reset_unix ? ` · resets ${fmtDay(CR.data.next_character_count_reset_unix)}` : "");
+  }
+  $$("[data-credits]").forEach(b => { if (level) b.dataset.crState = level; else delete b.dataset.crState; });
+  $$("[data-cr-left]").forEach(e => e.textContent = left);
+  $$("[data-cr-sub]").forEach(e => e.textContent = sub);
+  $$("[data-cr-bar]").forEach(e => e.style.width = pct + "%");
+  $$("[data-cr-short]").forEach(e => e.textContent = short);
+  $$("[data-cr-ring]").forEach(e => e.style.setProperty("--p", pct));
+  $("#creditsTop").title = n ? `${fmtNum(n.left)} of ${fmtNum(n.limit)} credits left` : sub;
+}
+function fillCreditPop(m) {
+  const n = creditNums(), d = CR.data;
+  const acts = `<div class="acts"><button class="btn btn-line" data-cr-refresh>Refresh</button><a class="btn btn-primary" href="https://elevenlabs.io/app/subscription" target="_blank" rel="noopener">Manage credits</a></div>`;
+  if (CR.state === "nokey") { m.innerHTML = `<h3>ElevenLabs credits</h3><p class="hint">Add your API key in Settings to see how many credits you have left.</p><div class="acts"><button class="btn btn-primary" data-settings>Open Settings</button></div>`; return; }
+  if (CR.state === "noperm") {
+    m.innerHTML = `<h3>ElevenLabs credits</h3><p class="hint">Your API key is limited to Speech to Text, so it isn't allowed to read your balance. In ElevenLabs → Developers → API Keys, edit the key and set <b>User</b> to <b>Read</b>. Nothing else needs to change.</p>${acts}`;
+    return;
+  }
+  if (!n) { m.innerHTML = `<h3>ElevenLabs credits</h3><p class="hint">${CR.state === "loading" ? "Checking your balance…" : CR.state === "badkey" ? "The API key was rejected. Check it in Settings." : "Couldn't load your balance" + (CR.err ? " (" + esc(CR.err) + ")" : "") + "."}</p>${acts}`; return; }
+  const hf = hoursLeft("file"), hl = hoursLeft("live");
+  const rows = [
+    ["Used", fmtNum(n.used)],
+    ["This period", fmtNum(n.limit)],
+    d.next_character_count_reset_unix ? ["Resets", fmtDay(d.next_character_count_reset_unix)] : null,
+    d.tier ? ["Plan", String(d.tier).replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase())] : null,
+    hf != null ? ["File audio left", "≈ " + fmtHours(hf)] : null,
+    hl != null ? ["Live recording left", "≈ " + fmtHours(hl)] : null,
+    d.current_overage && +d.current_overage.amount > 0 ? ["Extra usage so far", (+d.current_overage.amount).toFixed(2) + " " + String(d.current_overage.currency || "").toUpperCase()] : null,
+  ].filter(Boolean);
+  const ago = Math.round((Date.now() - CR.at) / 60000);
+  m.innerHTML = `<h3>ElevenLabs credits</h3><div class="big">${fmtNum(n.left)} left</div>
+    <span class="cr-bar"><i style="width:${n.pctLeft}%"></i></span>
+    <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${hf == null ? `<p class="hint">After your next transcription, this also shows roughly how many hours of audio your credits cover.</p>` : ""}
+    <div class="fine" style="margin:-4px 0 10px">Updated ${ago < 1 ? "just now" : ago + " min ago"}</div>${acts}`;
+  m.dataset.crState = n.level;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-credits]");
+  if (b) {
+    if (openMenuEl && openMenuEl.classList.contains("cr-pop")) { closeMenu(); return; }
+    closeMenu();
+    const m = document.createElement("div"); m.className = "menu cr-pop"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "ElevenLabs credits");
+    fillCreditPop(m); placeMenu(m, b);
+    refreshCredits(true);
+    return;
+  }
+  if (e.target.closest("[data-cr-refresh]")) { CR.at = 0; refreshCredits(true); }
+  if (e.target.closest(".cr-pop [data-settings]")) closeMenu();
+});
+/* Called after each finished transcription: refresh, and learn credits-per-minute from the change. */
+async function noteUsage(kind, seconds) {
+  const before = creditNums();
+  await refreshCredits(true);
+  const after = creditNums();
+  if (!before || !after || !seconds || seconds < 20 || S.live && kind === "file") return;
+  const delta = after.used - before.used;
+  if (delta <= 0) return;
+  const perMin = delta / (seconds / 60);
+  const r = S.settings.creditRate = S.settings.creditRate || {};
+  r[kind] = r[kind] ? r[kind] * 0.6 + perMin * 0.4 : perMin;
+  saveSettings(); renderCredits();
+}
+setInterval(() => { if (document.visibilityState === "visible") refreshCredits(); }, 5 * 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshCredits(); });
 
 /* ---------- boot ---------- */
 applyTheme();
@@ -2133,6 +2293,7 @@ document.body.classList.toggle("no-cs", !S.settings.cs);
   if (shared) { $("#url").value = shared; history.replaceState(null, "", location.pathname + "#/new"); }
 }
 refreshDocs().then(route);
+renderCredits(); refreshCredits(true);
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
